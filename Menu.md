@@ -24,5 +24,5 @@ When a navigation occur, 3 signals are used to indicate the state of the animati
 
 For the moment, they are used to display/hide the menu
 
-![menu_navigation](https://raw.githubusercontent.com/Levrault/Levrault-s-2D-platformer-starter/master/docs/menu_navigation.gif)
+![menu_navigation](./docs/menu_navigation.gif)
 

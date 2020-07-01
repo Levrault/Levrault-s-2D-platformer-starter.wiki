@@ -19,7 +19,7 @@ I try to create a flexible dialogue system. Here how it working
 
 
 
- <video src="./docs/dialogues_demo.mp4?raw=true"></video>
+ <video src="./docs/dialogues_demo.mp4"></video>
 
 
 
