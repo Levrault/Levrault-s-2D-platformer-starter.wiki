@@ -13,13 +13,13 @@ I try to create a flexible dialogue system. Here how it working
   - Scrolling
   - Communicate with `DialogueController` about his own state
 
-![dialogues_uml](https://raw.githubusercontent.com/Levrault/Levrault-s-2D-platformer-starter/master/docs/dialogues_uml.png)
+![dialogues_uml](./docs/dialogues_uml.png)
 
 
 
 
 
- <video src="https://github.com/Levrault/Levrault-s-2D-platformer-starter/blob/master/docs/dialogues_demo.mp4?raw=true"></video>
+ <video src="./docs/dialogues_demo.mp4?raw=true"></video>
 
 
 
