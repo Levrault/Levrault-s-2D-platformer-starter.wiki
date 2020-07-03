@@ -1,0 +1,46 @@
+​     
+
+```mermaid
+classDiagram
+    AttackFactory *-- DamageSource
+  	DamageSource --> Hitbox
+  	Hitbox --> Stats
+  	Player *-- AttackFactory
+  	Player *-- Stats
+  	Player *-- Hitbox
+  	
+  
+  	class AttackFactory{
+  		-Bool _is_attacking
+  		+DamageSource damage_source
+  		-create(attak_name)
+  		-_on_Skin_animation_finished(anim_name)
+	}
+	
+	class DamageSource{
+  		+int damage
+  		+bool is_instantkill
+  		+set_active(value)
+	}
+	class Hitbox {
+		+bool is_active
+		+set_active(value)
+		+_on_Area_entered(damage_source)
+	}
+	class Stats {
+		+signal health_changed
+		+signal health_depleted
+		+signal damage_taken
+		+float max_health
+		+int attack
+		+Dictionary modifiers
+		+bool invulnerable
+		+float heath
+		+take_damage(hit)
+		+heal(amount)
+		+set_max_health(value)
+		+add_modifier(id)
+		+remove_modifier(id)
+		+set_invulnerable_for_seconds(time)
+	}
+```
