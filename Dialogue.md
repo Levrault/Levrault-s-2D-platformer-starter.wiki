@@ -1,5 +1,3 @@
-## Dialogue
-
 I try to create a flexible dialogue system. Here how it working
 
 - `NpcInteraction` control player behavior and manage communication with the NPC
@@ -25,7 +23,7 @@ I try to create a flexible dialogue system. Here how it working
 
 ### JSON file
 
-JSON file should be places inside `res://assets/dialogues/` and should share the same name of the NPC's node name. 
+JSON file should be placed inside `res://assets/dialogues/` and should share the same name of the NPC's node name. 
 
 e.g. `Jack` will use `Jack.json` file.
 
@@ -85,7 +83,7 @@ Text to display. Translation are made with locale to text association
 
 #### json:choices (optional)  
 
-Array of choice composed of the next branch and the text.  
+Array of choice composed of the next branch and the text
 
 ```json
 "choices": [
@@ -178,13 +176,13 @@ is so inside `Npc.tscn` and we got the following json file
 
 It will be the second option `002` that will be chosen since both of the conditions are rights. 
 
-*Note: After adding all matching conditionals dialogue, non conditional will be added. Can be easier to maintain that force conditions to all dialogue.*
+*Note: After adding all matching conditionals dialogue, non-conditional will be added. Can be easier to maintain that force conditions to all dialogue.*
 
 
 
 #### json:next (optional)  
 
-The next dialogue to display. If the script does not find it, it consider that this is the final dialogue.
+The next dialogue to display. If the script does not find it, it considers that this is the final dialogue.
 
 ```json
 {
@@ -224,7 +222,7 @@ Will display `001` and `002` but not `003` since `002` does not have a next prop
 
 #### json:signals (optional)
 
-If at some specific points, you needs to trigger some event, you will need to use the `signals` props. I consider keeping the signals [Autoload Pattern](https://www.youtube.com/watch?v=S6PbC4Vqim4) to trigger those events.
+If at some specific points, you need to trigger some event, you will need to use the `signals` props. I consider keeping the signals [Autoload Pattern](https://www.youtube.com/watch?v=S6PbC4Vqim4) to trigger those events.
 
 ##### Managing parameters and type
 
@@ -263,7 +261,7 @@ func _convert_value_to_type(type: String, value):
 
 #### json:timer (optional)  
 
-Can display an non-player controlled dialogue that will terminated itself after timer's value, he used for one unique dialogue. Value is in second. 
+Can display a non-player controlled dialogue that will terminated itself after timer's value, he used for one unique dialogue. Value is in second. 
 
 <Mark>Will not use the next value, can only show one dialogue at the time</Mark>
 
