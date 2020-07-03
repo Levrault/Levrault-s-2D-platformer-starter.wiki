@@ -1,0 +1,1 @@
+Use `SavePoint` scene to let the player save is current progress. Saving progress will keep the current room he is in and the ability he have unlocked.
