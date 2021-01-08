@@ -1,12 +1,12 @@
-I try to create a flexible dialogue system. Here how it working
+I try to create a simple but flexible dialogue system. Here how it working
 
 - `NpcInteraction` control player behavior and manage communication with the NPC
 - `NPC` will communicate with `DialogueController`
 - `DialogueController` will everything about the dialogue of the NPC
-  - Load and search json file
-  - Set all portrait in memory
+  - Load and search JSON file
+  - Preload all portraits in memory
   - Communicate with the `DialogueBox` scene
-- `DialogueBox` manage all the visual of the dialogue
+- `DialogueBox` is the dialogue UI, it will manage
   - Choices
   - Scrolling
   - Communicate with `DialogueController` about his own state
@@ -14,219 +14,28 @@ I try to create a flexible dialogue system. Here how it working
 ![dialogues_uml](./docs/dialogues_uml.png)
 
 
-
-
-
  <video src="./docs/dialogues_demo.mp4"></video>
 
+
+### LE Dialogue Editor
+I create a small tool to manage all my JSON dialogue files. You should use it to save time. You can download it right [here](https://levrault.itch.io/le-dialogue-editor) and get the source code [here](https://github.com/Levrault/LE-dialogue-editor) (it also has its own wiki)
 
 
 ### JSON file
 
 JSON file should be placed inside `res://assets/dialogues/` and should share the same name of the NPC's node name. 
 
-e.g. `Jack` will use `Jack.json` file.
+e.g. `Jack` will use `Jack.json`, `JackLevel2` will use `JackLevel2.json` file. Of course, you can edit it, I through it was pretty useful for my workflow.
 
 
 
-#### json:key
+#### Understanding the JSON
+I will just redirect you to [LE Dialogue Editor's wiki](https://github.com/Levrault/LE-dialogue-editor/wiki/Json)
 
-You can call it a key or an identifier.  
-
-e.g. `001` is the key but you can call it `branch1` if you want. But it needs to be unique inside the file.
-
-```json
-"001": {
-	"name": "NPCDummy",
-	"portrait": "NPCDummy",
-	"text": {
-		"en": "Ready to do some sweet choices?",
-		"fr": "T'es prêt à faire ton choix?"
-	},
-},
-```
-
-
-
-#### json:name
-
-Character who spokes  
-
-```json
-"name": "Jean-Michel"
-```
-
-
-
-#### json:portrait
-
-Name's file of the portrait to display can be change to multiples expressions through the dialogue   
-
-```json
-"portrait":"Jean_Michel_happy"
-```
-
-
-
-#### json:text  
-
-Text to display. Translation are made with locale to text association  
-
-```json
-"text" :{ 
-    "en": "hello world!",
-    "fe": "Bonjour le monde!"
-}  
-```
-
- 
-
-#### json:choices (optional)  
-
-Array of choice composed of the next branch and the text
-
-```json
-"choices": [
-	{
-		"text":{
-			"en": "choice 1",
-            "fr": "Choix 1"
-		},
-        "next": "002"
-	},{
-		"text":{
-			"en": "choice 2",
-            "fr": "Choix 2"
-		},
-        "next": "003"
-	}
-]  
-```
-
-
-
-#### json:conditions (optional)  
-
-Object of conditions that will display this dialogue instead of the other one. Those conditions are set on `Npc.tscn`
-
-If the Npc `has has_already_been_meet` to true, `001` will be displayed. If not, it will be `002`
-
-```json
-{
-  "001": {
-    "conditions": {
-      "has_already_been_meet": true
-    },
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "Why some conditionals stuff, I was able to answer this",
-      "fr": "Avec des conditions, j'ai pu te répondre ça"
-    }
-  },
-  "002": {
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "We have never meet before!",
-      "fr": "Nous ne nous sommes jamais rencontré!"
-    }
-  }
-}
-```
-
-Those are `AND inclusive`, I mean that if 
-
-```python
-var conditions = {
-	"has_been_already_meet": true,
-	"has_been_kind": true
-}
-```
-
-is so inside `Npc.tscn` and we got the following json file
-
-```json
-{
-  "001": {
-    "conditions": {
-      "has_already_been_meet": true
-    },
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "Why some conditionals stuff, I was able to answer this",
-      "fr": "Avec des conditions, j'ai pu te répondre ça"
-    }
-  },
-  "002": {
-    "conditions": {
-      "has_already_been_meet": true,
-      "has_been_kind": true
-    },
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "We have never meet before!",
-      "fr": "Nous ne nous sommes jamais rencontré!"
-    }
-  }
-}
-```
-
-It will be the second option `002` that will be chosen since both of the conditions are rights. 
-
-*Note: After adding all matching conditionals dialogue, non-conditional will be added. Can be easier to maintain that force conditions to all dialogue.*
-
-
-
-#### json:next (optional)  
-
-The next dialogue to display. If the script does not find it, it considers that this is the final dialogue.
-
-```json
-{
-  "001": {
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "Why some conditionals stuff, I was able to answer this",
-      "fr": "Avec des conditions, j'ai pu te répondre ça"
-    },
-    "next":"002",
-  },
-  "002": {
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "We have never meet before!",
-      "fr": "Nous ne nous sommes jamais rencontré!"
-    }
-  },
-  "002": {
-    "name": "NPCDummy",
-    "portrait": "NPCDummy",
-    "text": {
-      "en": "arf",
-      "fr": "Arf"
-    }
-  }
-}
-```
-
-
-
-Will display `001` and `002` but not `003` since `002` does not have a next props.
-
-
-
-#### json:signals (optional)
-
-If at some specific points, you need to trigger some event, you will need to use the `signals` props. I consider keeping the signals [Autoload Pattern](https://www.youtube.com/watch?v=S6PbC4Vqim4) to trigger those events.
 
 ##### Managing parameters and type
 
-If you are not used to json we are limited to the number of types. Type like Vector and Node doesn't exist in json. The way I overcome this issue, is by 
+If you are not used to json we are limited to the number of types. Type like Vector and Node doesn't exist in JSON. The way I overcome this issue is by 
 
 - Signal **without parameter** are set with a `null` value 
 - Signal **with parameter** are set as `Dictionary` in the shape of `type` => `value` 
@@ -261,9 +70,9 @@ func _convert_value_to_type(type: String, value):
 
 #### json:timer (optional)  
 
-Can display a non-player controlled dialogue that will terminated itself after timer's value, he used for one unique dialogue. Value is in second. 
+Can display a non-player controlled dialogue that will terminate itself after timer's value, he used for one unique dialogue. Value is in second. 
 
-<Mark>Will not use the next value, can only show one dialogue at the time</Mark>
+<Mark>Will not use the next value, can only show one dialogue at a time</Mark>
 
 ```json
   "001": {
